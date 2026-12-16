@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import {
@@ -14,6 +15,8 @@ import { blogPosts } from '../data/blogPosts'
 const categories = ['Highlight', 'Cat', 'Inspiration', 'General']
 
 export default function ArticleSection() {
+  const [category, setCategory] = useState('Highlight')
+
   return (
     <section className="mx-auto w-full max-w-[1440px] px-6 py-10 lg:px-12 xl:px-[120px]">
       <h2 className="mb-6 text-2xl font-semibold text-[#26231e]">
@@ -28,11 +31,13 @@ export default function ArticleSection() {
             <button
               key={item}
               type="button"
-              className={`rounded-lg px-5 py-3 font-medium ${
-                item === 'Highlight'
+              className={`rounded-lg px-5 py-3 font-medium transition-colors ${
+                category === item
                   ? 'bg-[#dad6d1] text-[#26231e]'
-                  : 'text-[#75716b] hover:bg-[#dad6d1]'
+                  : 'text-[#75716b] hover:bg-[#f9f8f6]'
               }`}
+              disabled={category === item}
+              onClick={() => setCategory(item)}
             >
               {item}
             </button>
@@ -63,7 +68,10 @@ export default function ArticleSection() {
             Category
           </label>
 
-          <Select defaultValue="Highlight">
+          <Select
+            value={category}
+            onValueChange={(value) => setCategory(value)}
+          >
             <SelectTrigger
               id="article-category"
               className="h-12 w-full rounded-lg border-[#dad6d1] bg-white text-base"
