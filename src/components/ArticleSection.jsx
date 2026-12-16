@@ -1,6 +1,6 @@
+import { useState } from 'react'
 import { Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
-
 import {
   Select,
   SelectContent,
@@ -9,10 +9,16 @@ import {
   SelectValue,
 } from '@/components/ui/select'
 
+import BlogCard from './BlogCard'
+import { blogPosts } from '../data/blogPosts'
+
+const categories = ['Highlight', 'Cat', 'Inspiration', 'General']
+
 export default function ArticleSection() {
+  const [category, setCategory] = useState('Highlight')
+
   return (
     <section className="mx-auto w-full max-w-[1440px] px-6 py-10 lg:px-12 xl:px-[120px]">
-
       <h2 className="mb-6 text-2xl font-semibold text-[#26231e]">
         Latest articles
       </h2>
@@ -21,38 +27,24 @@ export default function ArticleSection() {
 
         {/* Desktop Category */}
         <div className="hidden items-center gap-2 lg:flex">
-
-          <button
-            type="button"
-            className="rounded-lg bg-[#dad6d1] px-5 py-3 font-medium text-[#26231e]"
-          >
-            Highlight
-          </button>
-
-          <button
-            type="button"
-            className="rounded-lg px-5 py-3 text-[#75716b] hover:bg-[#dad6d1]"
-          >
-            Cat
-          </button>
-
-          <button
-            type="button"
-            className="rounded-lg px-5 py-3 text-[#75716b] hover:bg-[#dad6d1]"
-          >
-            Inspiration
-          </button>
-
-          <button
-            type="button"
-            className="rounded-lg px-5 py-3 text-[#75716b] hover:bg-[#dad6d1]"
-          >
-            General
-          </button>
-
+          {categories.map((item) => (
+            <button
+              key={item}
+              type="button"
+              className={`rounded-lg px-5 py-3 font-medium transition-colors ${
+                category === item
+                  ? 'bg-[#dad6d1] text-[#26231e]'
+                  : 'text-[#75716b] hover:bg-[#f9f8f6]'
+              }`}
+              disabled={category === item}
+              onClick={() => setCategory(item)}
+            >
+              {item}
+            </button>
+          ))}
         </div>
 
-        {/* Search Input */}
+        {/* Search */}
         <div className="relative w-full lg:w-[320px]">
           <Input
             type="search"
@@ -69,7 +61,6 @@ export default function ArticleSection() {
 
         {/* Mobile Category */}
         <div className="flex flex-col gap-2 lg:hidden">
-
           <label
             htmlFor="article-category"
             className="text-sm font-medium text-[#75716b]"
@@ -77,7 +68,10 @@ export default function ArticleSection() {
             Category
           </label>
 
-          <Select defaultValue="highlight">
+          <Select
+            value={category}
+            onValueChange={(value) => setCategory(value)}
+          >
             <SelectTrigger
               id="article-category"
               className="h-12 w-full rounded-lg border-[#dad6d1] bg-white text-base"
@@ -86,26 +80,29 @@ export default function ArticleSection() {
             </SelectTrigger>
 
             <SelectContent>
-              <SelectItem value="highlight">
-                Highlight
-              </SelectItem>
-
-              <SelectItem value="cat">
-                Cat
-              </SelectItem>
-
-              <SelectItem value="inspiration">
-                Inspiration
-              </SelectItem>
-
-              <SelectItem value="general">
-                General
-              </SelectItem>
+              {categories.map((item) => (
+                <SelectItem key={item} value={item}>
+                  {item}
+                </SelectItem>
+              ))}
             </SelectContent>
           </Select>
-
         </div>
+      </div>
 
+      {/* Blog Cards */}
+      <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
+        {blogPosts.map((post) => (
+          <BlogCard
+            key={post.id}
+            image={post.image}
+            category={post.category}
+            title={post.title}
+            description={post.description}
+            author={post.author}
+            date={post.date}
+          />
+        ))}
       </div>
     </section>
   )
