@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { Search } from 'lucide-react'
+import axios from 'axios'
+import { useEffect, useState } from 'react'
+import { Loader2, Search } from 'lucide-react'
 import { Input } from '@/components/ui/input'
 import {
   Select,
@@ -10,7 +11,7 @@ import {
 } from '@/components/ui/select'
 
 import BlogCard from './BlogCard'
-import { blogPosts } from '../data/blogPosts'
+
 
 const categories = ['Highlight', 'Cat', 'Inspiration', 'General']
 
@@ -90,9 +91,64 @@ export default function ArticleSection() {
         </div>
       </div>
 
-      {/* Blog Cards */}
-      <div className="mt-12 grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
-        {blogPosts.map((post) => (
+      <ArticleList key={category} category={category} />
+    </section>
+  )
+}
+
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+  timeZone: 'UTC',
+})
+
+// Changing the category key resets the list and page together.
+function ArticleList({ category }) {
+  const [posts, setPosts] = useState([])
+  const [page, setPage] = useState(1)
+  const [hasMore, setHasMore] = useState(true)
+  const [isLoading, setIsLoading] = useState(false)
+  const [error, setError] = useState(false)
+  const [retry, setRetry] = useState(0)
+
+  useEffect(() => {
+    const controller = new AbortController()
+
+    async function fetchPosts() {
+      setIsLoading(true)
+      setError(false)
+      try {
+        const { data } = await axios.get('https://blog-post-project-api.vercel.app/posts', {
+          params: {
+            page,
+            limit: 6,
+            category: category === 'Highlight' ? undefined : category,
+          },
+          signal: controller.signal,
+          timeout: 15000,
+        })
+
+        if (controller.signal.aborted) return
+        if (!Array.isArray(data.posts)) throw new Error('Invalid posts response')
+
+        setPosts(previous => page === 1 ? data.posts : [...previous, ...data.posts])
+        setHasMore(data.currentPage < data.totalPages)
+      } catch {
+        if (!controller.signal.aborted) setError(true)
+      } finally {
+        if (!controller.signal.aborted) setIsLoading(false)
+      }
+    }
+
+    fetchPosts()
+    return () => controller.abort()
+  }, [category, page, retry])
+
+  return (
+    <div className="mt-12">
+      <div className="grid grid-cols-1 gap-x-6 gap-y-10 md:grid-cols-2">
+        {posts.map(post => (
           <BlogCard
             key={post.id}
             image={post.image}
@@ -100,10 +156,36 @@ export default function ArticleSection() {
             title={post.title}
             description={post.description}
             author={post.author}
-            date={post.date}
+            date={dateFormat.format(new Date(post.date))}
           />
         ))}
       </div>
-    </section>
+
+      <div className="mt-8 text-center" aria-live="polite">
+        {isLoading ? (
+          <p className="flex items-center justify-center gap-2">
+            <Loader2 aria-hidden="true" size={20} className="animate-spin" />
+            Loading...
+          </p>
+        ) : error ? (
+          <div>
+            <p>Could not load articles.</p>
+            <button type="button" className="mt-2 underline" onClick={() => setRetry(n => n + 1)}>
+              Try again
+            </button>
+          </div>
+        ) : hasMore && posts.length > 0 ? (
+          <button
+            type="button"
+            className="cursor-pointer font-medium underline hover:text-muted-foreground"
+            onClick={() => setPage(previous => previous + 1)}
+          >
+            View More
+          </button>
+        ) : !hasMore && posts.length === 0 && (
+          <p>No articles found.</p>
+        )}
+      </div>
+    </div>
   )
 }
