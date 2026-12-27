@@ -93,16 +93,7 @@ export function HeroSection() {
           Thompson P.
         </h2>
 
-        <p className="mt-4 text-base leading-6 text-[#75716b]">
-          I am a pet enthusiast and freelance writer who specializes
-          in animal behavior and care. With a deep love for cats,
-          I enjoy sharing insights on feline companionship and wellness.
-        </p>
-
-        <p className="mt-4 text-base leading-6 text-[#75716b]">
-          When I’m not writing, I spend time volunteering at my local
-          animal shelter, helping cats find loving homes.
-        </p>
+        <AuthorBio />
       </div>
     </section>
   )
@@ -137,5 +128,22 @@ export function Footer() {
 
       </div>
     </footer>
+  )
+}
+
+export function AuthorBio() {
+  return (
+    <>
+        <p className="mt-4 text-base leading-6 text-[#75716b]">
+          I am a pet enthusiast and freelance writer who specializes
+          in animal behavior and care. With a deep love for cats,
+          I enjoy sharing insights on feline companionship and wellness.
+        </p>
+
+        <p className="mt-4 text-base leading-6 text-[#75716b]">
+          When I’m not writing, I spend time volunteering at my local
+          animal shelter, helping cats find loving homes.
+        </p>
+    </>
   )
 }

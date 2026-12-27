@@ -128,3 +128,20 @@
     @apply font-sans;
     }
 }
+.markdown {
+  line-height: 1.65;
+  overflow-wrap: anywhere;
+}
+.markdown :is(h1, h2, h3, h4) {
+  margin: 1.5em 0 .5em;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+.markdown p { margin-bottom: 1em; }
+.markdown ul { list-style: disc; }
+.markdown ol { list-style: decimal; }
+.markdown :is(ul, ol) { padding-left: 1.5em; }
+.markdown a { text-decoration: underline; }
+.markdown pre { overflow-x: auto; }
+.markdown blockquote { border-left: 3px solid #dad6d1; padding-left: 1em; }
