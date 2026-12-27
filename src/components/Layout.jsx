@@ -1,3 +1,4 @@
+import MemberMenu from '../account/MemberMenu'
 import { Link, useNavigate } from 'react-router-dom'
 import { Linkedin, Github, Mail, Menu } from 'lucide-react'
 import {
@@ -17,7 +18,7 @@ export function NavBar({ user, logout }) {
         </Link>
 
         {user ? (
-          <button onClick={logout}>Log out</button>
+          <MemberMenu user={user} logout={logout} />
         ) : (
           <>
             {/* Desktop Navigation */}
@@ -137,9 +138,9 @@ export function Footer() {
           </div>
         </div>
 
-        <a href="/" className="font-medium underline">
+        <Link to="/" className="font-medium underline">
           Home page
-        </a>
+        </Link>
       </div>
     </footer>
   )

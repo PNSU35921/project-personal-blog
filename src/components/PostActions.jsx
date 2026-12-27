@@ -1,3 +1,5 @@
+import { useContext } from 'react'
+import { Session } from '../account/mock'
 import { useNavigate } from 'react-router-dom'
 import { toast } from 'sonner'
 import { useState } from 'react'
@@ -16,6 +18,8 @@ const pill =
 const dark = 'cursor-pointer rounded-full bg-[#26231e] px-9 py-3 text-white'
 
 export default function PostActions({ likes }) {
+  const user = useContext(Session)
+  const [liked, setLiked] = useState(false)
   const [open, setOpen] = useState(false)
   const navigate = useNavigate()
   const url = encodeURIComponent(window.location.href)
@@ -62,10 +66,10 @@ export default function PostActions({ likes }) {
       <div className="mt-12 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#efeeeb] p-4">
         <button
           className={pill + ' px-8'}
-          aria-label={`Like article, ${likes} likes`}
-          onClick={() => setOpen(true)}
+          aria-label={`Like article, ${likes + Number(liked)} likes`}
+          onClick={() => (user ? setLiked(!liked) : setOpen(true))}
         >
-          <SmilePlus size={21} /> {likes}
+          <SmilePlus size={21} /> {likes + Number(liked)}
         </button>
         <div className="flex flex-wrap gap-2">
           <button className={pill + ' px-4 md:px-16'} onClick={copyLink}>
@@ -89,7 +93,11 @@ export default function PostActions({ likes }) {
         className="mt-10 flex flex-col gap-3"
         onSubmit={(event) => {
           event.preventDefault()
-          setOpen(true)
+          if (!user) return setOpen(true)
+          if (event.currentTarget.querySelector('textarea').value.trim()) {
+            event.currentTarget.reset()
+            toast.success('Demo comment submitted')
+          }
         }}
       >
         <label htmlFor="comment" className="text-xl font-semibold">

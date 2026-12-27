@@ -1,3 +1,5 @@
+import { createContext } from 'react'
+export const Session = createContext(null)
 // Demo only: accounts live in memory until the tab reloads.
 export const accounts = [
   {
