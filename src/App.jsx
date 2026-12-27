@@ -6,9 +6,11 @@ import Auth from './account/Auth'
 import { Toaster } from 'sonner'
 import { BrowserRouter, Routes, Route } from 'react-router-dom'
 import { NavBar, HeroSection, Footer } from './components/Layout'
-import ArticleSection from './components/ArticleSection'
+import { blogPosts } from './data/blogPosts'
 import ViewPost, { NotFound } from './components/ViewPost'
 
+const ArticleSection = lazy(() => import('./components/ArticleSection'))
+const Admin = lazy(() => import('./account/Admin'))
 const Member = lazy(() => import('./account/Member'))
 function LandingPage() {
   return (
@@ -21,6 +23,15 @@ function LandingPage() {
 
 export default function App() {
   const [user, setUser] = useState(null)
+  const [posts, setPosts] = useState(() =>
+    blogPosts.map((p) => ({ ...p, status: 'Published' })),
+  )
+  const [categories, setCategories] = useState(() =>
+    [...new Set(blogPosts.map((p) => p.category))].map((name, id) => ({
+      id,
+      name,
+    })),
+  )
   function save(next) {
     accounts[accounts.indexOf(user)] = next
     setUser(next)
@@ -34,6 +45,25 @@ export default function App() {
           <Session.Provider value={user}>
             <Suspense fallback={<p>Loading...</p>}>
               <Routes>
+                <Route
+                  path="/admin/*"
+                  element={
+                    user ? (
+                      <Admin
+                        {...{
+                          user,
+                          save,
+                          posts,
+                          setPosts,
+                          categories,
+                          setCategories,
+                        }}
+                      />
+                    ) : (
+                      <Navigate replace to="/login" />
+                    )
+                  }
+                />
                 <Route
                   path="/member/*"
                   element={
