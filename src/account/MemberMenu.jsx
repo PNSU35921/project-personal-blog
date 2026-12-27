@@ -39,6 +39,9 @@ export default function MemberMenu({ user, logout }) {
           <DropdownMenuItem asChild>
             <Link to="/member/reset-password">Reset password</Link>
           </DropdownMenuItem>
+          <DropdownMenuItem asChild>
+            <Link to="/admin/articles">Admin panel</Link>
+          </DropdownMenuItem>
           <DropdownMenuItem
             onSelect={() => {
               logout()
