@@ -9,7 +9,7 @@ import {
 export function NavBar() {
   return (
     <nav className="border-b border-[#dad6d1] bg-[#f9f8f6]">
-      <div className="mx-auto flex h-20 max-w-[1440px] items-center justify-between px-6 lg:px-12 xl:px-[120px]">
+      <div className="mx-auto flex h-20 max-w-360 items-center justify-between px-6 lg:px-12 xl:px-30">
 
         <a href="/" className="text-3xl font-semibold text-[#26231e]">
           hh<span className="text-[#12b279]">.</span>
@@ -68,7 +68,7 @@ export function NavBar() {
 
 export function HeroSection() {
   return (
-    <section className="mx-auto grid max-w-[1440px] grid-cols-1 items-center gap-8 px-6 py-10 lg:grid-cols-[1fr_1.2fr_1fr] lg:px-12 lg:py-16 xl:px-[120px]">
+    <section className="mx-auto grid max-w-360 grid-cols-1 items-center gap-8 px-6 py-10 lg:grid-cols-[1fr_1.2fr_1fr] lg:px-12 lg:py-16 xl:px-30">
       <div className="text-center lg:text-right">
         <h1 className="text-[36px] font-semibold leading-[1.2] text-[#26231e] xl:text-[44px]">
           Stay Informed,<br />Stay Inspired
@@ -83,7 +83,7 @@ export function HeroSection() {
       <img
         src="https://res.cloudinary.com/dcbpjtd1r/image/upload/v1728449784/my-blog-post/xgfy0xnvyemkklcqodkg.jpg"
         alt="Blog author with his cat"
-        className="h-[400px] w-full rounded-2xl object-cover lg:h-[480px] xl:h-[520px]"
+        className="h-100 w-full rounded-2xl object-cover lg:h-120 xl:h-130"
       />
 
       <div className="text-left">
@@ -102,7 +102,7 @@ export function HeroSection() {
 export function Footer() {
   return (
     <footer className="bg-[#efeeeb] text-[#26231e]">
-      <div className="mx-auto flex max-w-[1440px] flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row lg:px-12 xl:px-[120px]">
+      <div className="mx-auto flex max-w-360 flex-col items-center justify-between gap-6 px-6 py-10 md:flex-row lg:px-12 xl:px-30">
 
         <div className="flex items-center gap-5">
           <p className="font-medium">Get in touch</p>

@@ -1,3 +1,4 @@
+import { toast, Toaster } from 'sonner'
 import { useState } from 'react'
 import { AlertDialog, AlertDialogContent, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel } from './ui/alert-dialog'
 import { Copy, Facebook, Linkedin, SmilePlus, Twitter, X } from 'lucide-react'
@@ -7,32 +8,41 @@ const dark = 'cursor-pointer rounded-full bg-[#26231e] px-9 py-3 text-white'
 
 export default function PostActions({ likes }) {
   const [open, setOpen] = useState(false)
-  const [notice, setNotice] = useState('')
   const url = encodeURIComponent(window.location.href)
   const shares = [
-    ['Facebook', Facebook, 'https://www.facebook.com/sharer/sharer.php?u='],
+    ['Facebook', Facebook, 'https://www.facebook.com/share.php?u='],
     ['LinkedIn', Linkedin, 'https://www.linkedin.com/sharing/share-offsite/?url='],
-    ['Twitter', Twitter, 'https://twitter.com/intent/tweet?url='],
+    ['Twitter', Twitter, 'https://www.twitter.com/share?&url='],
   ]
 
   async function copyLink() {
     try {
       await navigator.clipboard.writeText(window.location.href)
-      setNotice('Link copied')
+      toast.custom(id => (
+        <div className="relative w-full rounded-xl bg-[#5ebf6d] p-4 pr-9 text-white">
+          <strong className="text-lg">Copied!</strong>
+          <p className="mt-1 text-sm">This article has been copied to your clipboard.</p>
+          <button aria-label="Dismiss notification" className="absolute right-3 top-4"
+            onClick={() => toast.dismiss(id)}>
+            <X size={18} />
+          </button>
+        </div>
+      ), { id: 'article-copied' })
     } catch {
-      setNotice('Copy this link: ' + window.location.href)
+      toast.error('Could not copy the link. Please copy it from the address bar.')
     }
   }
 
   return (
     <>
+      <Toaster position="bottom-right" />
       <div className="mt-12 flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-[#efeeeb] p-4">
         <button className={pill + ' px-8'} aria-label={`Like article, ${likes} likes`}
           onClick={() => setOpen(true)}>
           <SmilePlus size={21} /> {likes}
         </button>
         <div className="flex flex-wrap gap-2">
-          <button className={pill + ' px-4 md:px-8'} onClick={copyLink}>
+          <button className={pill + ' px-4 md:px-16'} onClick={copyLink}>
             <Copy size={18} /> Copy
           </button>
           {shares.map(([name, Icon, base]) => (
@@ -43,7 +53,6 @@ export default function PostActions({ likes }) {
           ))}
         </div>
       </div>
-      <p role="status" className="break-all text-right text-sm">{notice}</p>
       <form className="mt-10 flex flex-col gap-3" onSubmit={event => {
         event.preventDefault()
         setOpen(true)
