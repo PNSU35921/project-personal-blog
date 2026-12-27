@@ -145,3 +145,11 @@
 .markdown a { text-decoration: underline; }
 .markdown pre { overflow-x: auto; }
 .markdown blockquote { border-left: 3px solid #dad6d1; padding-left: 1em; }
+
+@layer components {
+ .heading { @apply text-3xl font-semibold tracking-tight; }
+ .entry { @apply mt-2 block w-full rounded-lg border border-stone-400 bg-white px-4 py-3 text-base font-normal focus:outline-emerald-700 aria-invalid:border-red-600; }
+ .solid, .line-btn { @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full border border-stone-800 px-6 py-3 text-sm font-medium; }
+ .solid { @apply bg-stone-900 text-white hover:bg-stone-700; }
+ .line-btn { @apply bg-white hover:bg-stone-100; }
+}
