@@ -3,7 +3,8 @@ import { Link, useParams } from 'react-router-dom'
 import axios from 'axios'
 import { CircleAlert } from 'lucide-react'
 import { AuthorBio } from './Layout'
-import PostActions from './PostActions'
+
+const PostActions = lazy(() => import('./PostActions'))
 
 const ReactMarkdown = lazy(() => import('react-markdown'))
 
@@ -79,7 +80,9 @@ function Article({ id }) {
           <Suspense fallback={<p>Loading...</p>}>
             <div className="markdown"><ReactMarkdown>{post.content}</ReactMarkdown></div>
           </Suspense>
-          <PostActions likes={post.likes} />
+          <Suspense fallback={null}>
+            <PostActions likes={post.likes} />
+          </Suspense>
         </article>
         <aside className="rounded-2xl bg-[#efeeeb] p-6">
           <div className="flex items-center gap-3 border-b border-[#dad6d1] pb-5">
