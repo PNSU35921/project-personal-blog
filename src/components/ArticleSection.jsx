@@ -1,7 +1,7 @@
 import axios from 'axios'
 import { useEffect, useState } from 'react'
-import { Loader2, Search } from 'lucide-react'
-import { Input } from '@/components/ui/input'
+import { Loader2 } from 'lucide-react'
+import ArticleSearch from './ArticleSearch'
 import {
   Select,
   SelectContent,
@@ -19,7 +19,7 @@ export default function ArticleSection() {
   const [category, setCategory] = useState('Highlight')
 
   return (
-    <section className="mx-auto w-full max-w-[1440px] px-6 py-10 lg:px-12 xl:px-[120px]">
+    <section className="mx-auto w-full max-w-360 px-6 py-10 lg:px-12 xl:px-30">
       <h2 className="mb-6 text-2xl font-semibold text-[#26231e]">
         Latest articles
       </h2>
@@ -45,20 +45,7 @@ export default function ArticleSection() {
           ))}
         </div>
 
-        {/* Search */}
-        <div className="relative w-full lg:w-[320px]">
-          <Input
-            type="search"
-            placeholder="Search"
-            aria-label="Search articles"
-            className="h-12 rounded-lg border-[#dad6d1] bg-white pr-12 text-base"
-          />
-
-          <Search
-            size={20}
-            className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-[#75716b]"
-          />
-        </div>
+        <ArticleSearch />
 
         {/* Mobile Category */}
         <div className="flex flex-col gap-2 lg:hidden">
@@ -151,6 +138,7 @@ function ArticleList({ category }) {
         {posts.map(post => (
           <BlogCard
             key={post.id}
+            id={post.id}
             image={post.image}
             category={post.category}
             title={post.title}
